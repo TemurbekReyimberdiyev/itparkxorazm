@@ -63,7 +63,7 @@ export default function ContactForm({ language, selectedCourse, translations }) 
     formData.append('message', message);
     formData.append('timestamp', new Date().toLocaleString());
 
-    fetch('https://script.google.com/macros/s/AKfycbwW4zjnoHcailw41QjESHvG22CXNREbe26sfNCpEICAuEVen0hU4iJX_MGSu7JjT9CqKw/exec', {
+    fetch('https://script.google.com/macros/s/AKfycbwEIPB9EtLTHMQAy25d6oYySiiXyDfZl6Lt8XoyKDrPnqz3n99KYzlEkXWRK4uEU7pVyw/exec', {
       method: 'POST',
       mode: 'no-cors',
       headers: {
