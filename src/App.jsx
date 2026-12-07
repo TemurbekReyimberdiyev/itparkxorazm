@@ -18,11 +18,7 @@ const translations = {
       navMentors: "Mentorlar",
       navAbout: "Biz haqimizda",
       navContact: "Aloqa",
-      btnRegister: "Kursga yozilish",
-      btnInstall: "Ilovani o'rnatish",
-      statusInstalled: "Ilova o'rnatildi yoki ochildi.",
-      statusCanceled: "O'rnatish bekor qilindi.",
-      statusError: "O'rnatishni boshlab bo'lmadi."
+      btnRegister: "Kursga yozilish"
     },
     hero: {
       tagline: "Raqamli bilimlar maskani",
@@ -95,11 +91,7 @@ const translations = {
       navMentors: "Менторы",
       navAbout: "О нас",
       navContact: "Контакты",
-      btnRegister: "Записаться на курс",
-      btnInstall: "Установить приложение",
-      statusInstalled: "Приложение установлено или открыто.",
-      statusCanceled: "Установка отменена.",
-      statusError: "Не удалось начать установку."
+      btnRegister: "Записаться на курс"
     },
     hero: {
       tagline: "Центр цифровых знаний",
