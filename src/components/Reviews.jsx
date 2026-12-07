@@ -1,10 +1,11 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight, Quote, MessageSquare } from 'lucide-react';
 
-export default function Reviews({ language, translations }) {
+export default function Reviews({ language }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [progress, setProgress] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
+  const elapsedRef = useRef(0);
 
   const reviewsData = [
     {
@@ -49,30 +50,23 @@ export default function Reviews({ language, translations }) {
     }
   ];
 
-  // Reset progress when slide changes
-  useEffect(() => {
-    setProgress(0);
-  }, [activeIndex]);
-
   // Autoplay and progress bar logic
   useEffect(() => {
     if (!isPlaying) return;
 
     const intervalTime = 50; // Update progress bar every 50ms
     const duration = 5000; // 5 seconds per story
-    
-    // Calculate initial elapsed time based on current progress (if we resumed from a pause)
-    let elapsed = (progress / 100) * duration;
 
     const timer = setInterval(() => {
-      elapsed += intervalTime;
-      const currentProgress = Math.min((elapsed / duration) * 100, 100);
+      elapsedRef.current += intervalTime;
+      const currentProgress = Math.min((elapsedRef.current / duration) * 100, 100);
       setProgress(currentProgress);
 
-      if (elapsed >= duration) {
+      if (elapsedRef.current >= duration) {
         clearInterval(timer);
-        setActiveIndex((curr) => (curr + 1) % reviewsData.length);
+        elapsedRef.current = 0;
         setProgress(0);
+        setActiveIndex((curr) => (curr + 1) % reviewsData.length);
       }
     }, intervalTime);
 
@@ -80,11 +74,15 @@ export default function Reviews({ language, translations }) {
   }, [isPlaying, activeIndex, reviewsData.length]);
 
   const handlePrev = () => {
+    elapsedRef.current = 0;
+    setProgress(0);
     setActiveIndex((curr) => (curr - 1 + reviewsData.length) % reviewsData.length);
     setIsPlaying(true);
   };
 
   const handleNext = () => {
+    elapsedRef.current = 0;
+    setProgress(0);
     setActiveIndex((curr) => (curr + 1) % reviewsData.length);
     setIsPlaying(true);
   };
@@ -156,8 +154,6 @@ export default function Reviews({ language, translations }) {
           >
             {reviewsData.map((review, idx) => {
               const isActive = idx === activeIndex;
-              const isPrev = idx === (activeIndex - 1 + reviewsData.length) % reviewsData.length;
-              const isNext = idx === (activeIndex + 1) % reviewsData.length;
 
               let cardClasses = "relative aspect-[9/16] rounded-3xl overflow-hidden bg-slate-800 shadow-lg transition-all duration-500 ease-out ";
               
@@ -174,6 +170,8 @@ export default function Reviews({ language, translations }) {
                   style={{ marginRight: 'var(--card-gap)' }}
                   onClick={() => {
                     if (!isActive) {
+                      elapsedRef.current = 0;
+                      setProgress(0);
                       setActiveIndex(idx);
                       setIsPlaying(true);
                     } else {

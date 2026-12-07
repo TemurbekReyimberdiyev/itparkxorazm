@@ -1,4 +1,3 @@
-import React from 'react';
 import { MapPin, Phone, Clock, Globe } from 'lucide-react';
 
 export default function About({ language, translations }) {

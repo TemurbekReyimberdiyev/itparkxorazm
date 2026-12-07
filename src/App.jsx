@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Courses from './components/Courses';
@@ -171,9 +171,13 @@ const translations = {
 function App() {
   const [language, setLanguage] = useState('uz');
   const [selectedCourse, setSelectedCourse] = useState(null);
+  const [contactCourseId, setContactCourseId] = useState('');
 
   const handleSelectCourse = (course) => {
     setSelectedCourse(course);
+    if (course?.id) {
+      setContactCourseId(course.id);
+    }
   };
 
   const handleCloseModal = () => {
@@ -182,6 +186,9 @@ function App() {
 
   const handleRegisterFromModal = (course) => {
     setSelectedCourse(null);
+    if (course?.id) {
+      setContactCourseId(course.id);
+    }
     // Smooth scroll to the contact form
     const contactSection = document.getElementById('contact');
     if (contactSection) {
@@ -236,7 +243,8 @@ function App() {
         {/* Contact Form Section */}
         <ContactForm 
           language={language} 
-          selectedCourse={selectedCourse} 
+          selectedCourseId={contactCourseId}
+          onCourseChange={setContactCourseId}
           translations={translations} 
         />
 

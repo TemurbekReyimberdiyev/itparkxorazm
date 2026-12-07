@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Menu, X, Phone, Globe, ChevronDown, Download } from 'lucide-react';
 import { usePwaInstall } from '../hooks/usePwaInstall';
 

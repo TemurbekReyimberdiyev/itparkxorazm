@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { 
   Laptop, 
   Layers, 
@@ -830,7 +830,7 @@ export default function Courses({ language, onSelectCourse, translations }) {
     }
   };
 
-  const getIconWrapperStyles = (category) => {
+  const getIconWrapperStyles = () => {
     return 'bg-[#7dba28]/15 border-[#7dba28]/25 text-itpark-dark';
   };
 

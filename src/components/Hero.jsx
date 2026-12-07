@@ -1,4 +1,3 @@
-import React from 'react';
 import { ArrowRight, BookOpen, Award, Users, CheckCircle } from 'lucide-react';
 
 export default function Hero({ language, translations }) {

@@ -1,4 +1,3 @@
-import React from 'react';
 import { GraduationCap, Globe, Briefcase, Trophy, ArrowRight } from 'lucide-react';
 
 export default function Achievements({ language, translations }) {

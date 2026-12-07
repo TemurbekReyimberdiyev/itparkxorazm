@@ -1,4 +1,3 @@
-import React from 'react';
 import { X, BookOpen, CheckCircle2, ChevronRight } from 'lucide-react';
 
 export default function CourseModal({ course, language, onClose, onRegister }) {

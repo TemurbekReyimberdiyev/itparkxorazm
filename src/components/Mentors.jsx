@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import { Award, Code2, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export default function Mentors({ language, translations }) {

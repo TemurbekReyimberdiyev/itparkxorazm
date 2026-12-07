@@ -1,23 +1,18 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Send, CheckCircle2, User, Phone, BookOpen, MessageSquare } from 'lucide-react';
 
-export default function ContactForm({ language, selectedCourse, translations }) {
+export default function ContactForm({ language, selectedCourseId, onCourseChange, translations }) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [course, setCourse] = useState(selectedCourse ? selectedCourse.id : '');
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState('');
 
-  const t = translations[language].contact;
+  const course = selectedCourseId || '';
+  const setCourse = onCourseChange;
 
-  // React to change of selectedCourse via prop
-  React.useEffect(() => {
-    if (selectedCourse) {
-      setCourse(selectedCourse.id);
-    }
-  }, [selectedCourse]);
+  const t = translations[language].contact;
 
   const coursesList = [
     { id: 'comp_lit', uz: 'Kompyuter Savodxonligi', ru: 'Компьютерная грамотность' },
