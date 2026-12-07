@@ -70,15 +70,6 @@ export default function Hero({ language, translations }) {
                 className="absolute inset-0 w-full h-full object-cover opacity-95 transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/20 via-transparent to-black/10" />
-              
-              {/* Kichik dumaloq active card (Small rounded active indicator in the corner) */}
-              <div className="absolute top-3 right-3 sm:top-4 sm:right-4 bg-white/90 backdrop-blur-md border border-slate-200/80 rounded-full px-3 py-1 sm:px-3.5 sm:py-1.5 flex items-center space-x-2 shadow-lg z-10 select-none animate-pulse">
-                <span className="flex h-2 w-2 relative">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                </span>
-                <span className="text-[0.625rem] uppercase tracking-wider text-slate-700 font-bold">Active</span>
-              </div>
 
             </div>
           </div>
