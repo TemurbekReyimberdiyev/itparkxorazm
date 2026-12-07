@@ -1,11 +1,22 @@
-import React, { useState } from 'react';
-import { Menu, X, Phone, Globe, ChevronDown } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { Menu, X, Phone, Globe, ChevronDown, Download } from 'lucide-react';
+import { usePwaInstall } from '../hooks/usePwaInstall';
 
 export default function Header({ language, setLanguage, translations }) {
   const [isOpen, setIsOpen] = useState(false);
   const [langDropdown, setLangDropdown] = useState(false);
 
   const t = translations[language].header;
+  const installMessages = useMemo(
+    () => ({
+      statusInstalled: t.statusInstalled,
+      statusCanceled: t.statusCanceled,
+      statusError: t.statusError,
+    }),
+    [t.statusInstalled, t.statusCanceled, t.statusError]
+  );
+  const { canInstall, isInstalling, installStatus, handleInstall } =
+    usePwaInstall(installMessages);
 
   const navLinks = [
     { name: t.navCourses, href: '#courses' },
@@ -95,10 +106,36 @@ export default function Header({ language, setLanguage, translations }) {
             >
               {t.btnRegister}
             </a>
+
+            {canInstall && (
+              <button
+                type="button"
+                onClick={handleInstall}
+                aria-disabled={isInstalling ? 'true' : undefined}
+                aria-label={t.btnInstall}
+                title={t.btnInstall}
+                className="flex items-center space-x-2 whitespace-nowrap bg-itpark/10 hover:bg-itpark/20 border border-itpark/30 text-itpark-dark font-semibold px-3.5 xl:px-4 py-2.5 rounded-xl transition-all duration-200 cursor-pointer"
+              >
+                <Download className="w-4 h-4 shrink-0" />
+                <span className="hidden xl:inline">{t.btnInstall}</span>
+              </button>
+            )}
           </div>
 
           {/* Mobile menu button */}
-          <div className="md:hidden flex items-center space-x-4">
+          <div className="md:hidden flex items-center space-x-3">
+            {canInstall && (
+              <button
+                type="button"
+                onClick={handleInstall}
+                aria-disabled={isInstalling ? 'true' : undefined}
+                aria-label={t.btnInstall}
+                title={t.btnInstall}
+                className="p-2 text-itpark-dark hover:bg-itpark/20 bg-itpark/10 border border-itpark/30 rounded-lg cursor-pointer"
+              >
+                <Download className="w-5 h-5" />
+              </button>
+            )}
             {/* Language Switcher Mobile */}
             <button
               onClick={() => setLanguage(language === 'uz' ? 'ru' : 'uz')}
@@ -154,10 +191,27 @@ export default function Header({ language, setLanguage, translations }) {
               >
                 {t.btnRegister}
               </a>
+              {canInstall && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsOpen(false);
+                    handleInstall();
+                  }}
+                  aria-disabled={isInstalling ? 'true' : undefined}
+                  className="flex w-full items-center justify-center space-x-2 bg-itpark/10 hover:bg-itpark/20 border border-itpark/30 text-itpark-dark font-bold py-3 rounded-xl transition-all cursor-pointer"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>{t.btnInstall}</span>
+                </button>
+              )}
             </div>
           </div>
         </div>
       )}
+      <span className="sr-only" role="status">
+        {installStatus}
+      </span>
     </header>
   );
 }

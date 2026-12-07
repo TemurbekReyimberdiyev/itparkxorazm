@@ -1,0 +1,40 @@
+{
+  "id": "/",
+  "name": "IT Park Xorazm — Zamonaviy Kasblar Markazi",
+  "short_name": "IT Park Xorazm",
+  "description": "IT Park Xorazm — Urganch shahridagi zamonaviy IT kurslari: Dasturlash (Frontend, Backend, Foundation), Grafik dizayn, Video montaj, Mobilografiya va Ingliz tili.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#f8fafc",
+  "theme_color": "#7dba28",
+  "lang": "uz",
+  "categories": ["education"],
+  "icons": [
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
