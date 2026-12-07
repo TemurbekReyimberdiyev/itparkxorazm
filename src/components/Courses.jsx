@@ -25,7 +25,7 @@ export default function Courses({ language, onSelectCourse, translations }) {
       id: 'comp_lit',
       category: 'basic',
       icon: <Laptop className="w-6 h-6 text-current" />,
-      image: '/images/comp_lit.webp',
+      image: '/images/courses/computer-literacy.webp',
       titleUz: 'Kompyuter Savodxonligi',
       titleRu: 'Компьютерная грамотность',
       durationUz: '2 oy',
@@ -57,7 +57,7 @@ export default function Courses({ language, onSelectCourse, translations }) {
       id: 'foundation',
       category: 'dev',
       icon: <Layers className="w-6 h-6 text-current" />,
-      image: '/images/foundation.webp',
+      image: '/images/courses/foundation.webp',
       titleUz: 'Foundation',
       titleRu: 'Foundation',
       durationUz: '2 oy',
@@ -89,7 +89,7 @@ export default function Courses({ language, onSelectCourse, translations }) {
       id: 'frontend',
       category: 'dev',
       icon: <Code className="w-6 h-6 text-current" />,
-      image: '/images/frontend.webp',
+      image: '/images/courses/frontend-development.webp',
       titleUz: 'Frontend dasturlash',
       titleRu: 'Frontend разработка',
       durationUz: '6 oy',
@@ -121,7 +121,7 @@ export default function Courses({ language, onSelectCourse, translations }) {
       id: 'backend',
       category: 'dev',
       icon: <Database className="w-6 h-6 text-current" />,
-      image: '/images/backend.webp',
+      image: '/images/courses/backend-development.webp',
       titleUz: 'Backend dasturlash',
       titleRu: 'Backend разработка',
       durationUz: '6 oy',
@@ -153,7 +153,7 @@ export default function Courses({ language, onSelectCourse, translations }) {
       id: 'video_edit',
       category: 'media',
       icon: <Film className="w-6 h-6 text-current" />,
-      image: '/images/video_montaj.webp',
+      image: '/images/courses/video-editing.webp',
       titleUz: 'Video montaj',
       titleRu: 'Видеомонтаж',
       durationUz: '3 oy',
@@ -185,7 +185,7 @@ export default function Courses({ language, onSelectCourse, translations }) {
       id: 'mobilography',
       category: 'media',
       icon: <Camera className="w-6 h-6 text-current" />,
-      image: '/images/mobilography.webp',
+      image: '/images/courses/mobilography.webp',
       titleUz: 'Mobilografiya',
       titleRu: 'Мобилография',
       durationUz: '2 oy',
@@ -217,7 +217,7 @@ export default function Courses({ language, onSelectCourse, translations }) {
       id: 'design',
       category: 'media',
       icon: <Palette className="w-6 h-6 text-current" />,
-      image: '/images/graphic_design.webp',
+      image: '/images/courses/graphic-design.webp',
       titleUz: 'Grafik dizayn',
       titleRu: 'Графический дизайн',
       durationUz: '3 oy',
@@ -249,7 +249,7 @@ export default function Courses({ language, onSelectCourse, translations }) {
       id: 'it_math',
       category: 'languages',
       icon: <PlusCircle className="w-6 h-6 text-current" />,
-      image: '/images/it_math.webp',
+      image: '/images/courses/it-mathematics.webp',
       titleUz: 'IT Matematika',
       titleRu: 'IT Математика',
       durationUz: '6 oy',
@@ -281,7 +281,7 @@ export default function Courses({ language, onSelectCourse, translations }) {
       id: 'it_english_ielts',
       category: 'languages',
       icon: <Globe className="w-6 h-6 text-current" />,
-      image: '/images/it_english.webp',
+      image: '/images/courses/english-language.webp',
       titleUz: 'IT English + IELTS',
       titleRu: 'IT English + IELTS',
       durationUz: '6 oy',
@@ -313,7 +313,7 @@ export default function Courses({ language, onSelectCourse, translations }) {
       id: 'it_english_kids',
       category: 'languages',
       icon: <Globe className="w-6 h-6 text-current" />,
-      image: '/images/it_english.webp',
+      image: '/images/courses/english-kids.webp',
       titleUz: 'IT English (kids)',
       titleRu: 'IT English (kids)',
       durationUz: '6 oy',
@@ -345,7 +345,7 @@ export default function Courses({ language, onSelectCourse, translations }) {
       id: 'comp_lit_kids',
       category: 'basic',
       icon: <Laptop className="w-6 h-6 text-current" />,
-      image: '/images/comp_lit.webp',
+      image: '/images/courses/computer-literacy-kids.webp',
       titleUz: 'Kompyuter savodxonligi (kids)',
       titleRu: 'Компьютерная грамотность (kids)',
       durationUz: '2 oy',
@@ -377,7 +377,7 @@ export default function Courses({ language, onSelectCourse, translations }) {
       id: 'robototexnika',
       category: 'dev',
       icon: <Award className="w-6 h-6 text-current" />,
-      image: '/images/robototexnika.webp',
+      image: '/images/courses/robotics.webp',
       titleUz: 'Robototexnika',
       titleRu: 'Робототехника',
       durationUz: '3 oy',
@@ -409,7 +409,7 @@ export default function Courses({ language, onSelectCourse, translations }) {
       id: '3d',
       category: 'media',
       icon: <Palette className="w-6 h-6 text-current" />,
-      image: '/images/3d_modeling.webp',
+      image: '/images/courses/3d-modeling.webp',
       titleUz: '3D modelash',
       titleRu: '3D моделирование',
       durationUz: '3 oy',
@@ -441,7 +441,7 @@ export default function Courses({ language, onSelectCourse, translations }) {
       id: 'foreign_languages',
       category: 'languages',
       icon: <Globe className="w-6 h-6 text-current" />,
-      image: '/images/foreign_languages.webp',
+      image: '/images/courses/foreign-languages.webp',
       titleUz: 'Chet tillari',
       titleRu: 'Иностранные языки',
       durationUz: '3 oy',
@@ -473,7 +473,7 @@ export default function Courses({ language, onSelectCourse, translations }) {
       id: 'smm',
       category: 'media',
       icon: <Layers className="w-6 h-6 text-current" />,
-      image: '/images/smm.webp',
+      image: '/images/courses/smm-targeting.webp',
       titleUz: 'SMM va Targetologiya',
       titleRu: 'SMM и Таргетинг',
       durationUz: '3 oy',
@@ -902,11 +902,19 @@ export default function Courses({ language, onSelectCourse, translations }) {
                       </div>
 
                       {/* 3D Transparent Illustration */}
-                      <div className="w-28 h-28 sm:w-32 sm:h-32 shrink-0 ml-4 transition-transform duration-500 group-hover:scale-108 group-hover:rotate-2">
-                        <img 
-                          src={course.image} 
-                          alt="" 
-                          className="w-full h-full object-contain filter drop-shadow-sm" 
+                      <div className="w-32 aspect-[4/3] sm:w-36 shrink-0 ml-3 transition-transform duration-500 group-hover:scale-108 group-hover:rotate-2">
+                        <img
+                          src={course.image}
+                          alt={
+                            language === 'uz'
+                              ? `${course.titleUz} kursi uchun 3D illustratsiya`
+                              : `3D иллюстрация для курса ${course.titleRu}`
+                          }
+                          width={600}
+                          height={450}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-contain filter drop-shadow-sm"
                         />
                       </div>
                     </div>
