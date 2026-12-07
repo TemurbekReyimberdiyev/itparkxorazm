@@ -4,6 +4,24 @@ import { Send, CheckCircle2, User, Phone, BookOpen, MessageSquare } from 'lucide
 const GOOGLE_SCRIPT_URL =
   'https://script.google.com/macros/s/AKfycbwEIPB9EtLTHMQAy25d6oYySiiXyDfZl6Lt8XoyKDrPnqz3n99KYzlEkXWRK4uEU7pVyw/exec';
 
+function extractUzPhoneDigits(value) {
+  let digits = value.replace(/\D/g, '');
+  if (digits.length > 9 && digits.startsWith('998')) {
+    digits = digits.slice(3);
+  }
+  return digits.slice(0, 9);
+}
+
+function formatUzPhone(digits) {
+  if (!digits) return '';
+  if (digits.length <= 2) return `(${digits}`;
+  if (digits.length <= 5) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+  if (digits.length <= 7) {
+    return `(${digits.slice(0, 2)}) ${digits.slice(2, 5)}-${digits.slice(5)}`;
+  }
+  return `(${digits.slice(0, 2)}) ${digits.slice(2, 5)}-${digits.slice(5, 7)}-${digits.slice(7, 9)}`;
+}
+
 export default function ContactForm({ language, selectedCourseId, onCourseChange, translations }) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -175,13 +193,12 @@ export default function ContactForm({ language, selectedCourseId, onCourseChange
                         inputMode="numeric"
                         autoComplete="tel-national"
                         enterKeyHint="next"
-                        value={phone}
+                        value={formatUzPhone(phone)}
                         onChange={(e) => {
-                          setPhone(e.target.value.replace(/\D/g, ''));
+                          setPhone(extractUzPhoneDigits(e.target.value));
                           if (error) setError('');
                         }}
-                        placeholder=" (99) 053-11-99"
-                        maxLength={9}
+                        placeholder="(99) 053-11-99"
                         className="w-full bg-white border border-slate-200 focus:border-itpark/60 focus:ring-1 focus:ring-itpark/30 rounded-xl pl-16 pr-4 py-3.5 text-sm text-slate-800 placeholder-slate-400 outline-none transition-all"
                       />
                     </div>
