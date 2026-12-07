@@ -171,7 +171,7 @@ export default function ContactForm({ language, selectedCourseId, onCourseChange
                         if (error) setError('');
                       }}
                       placeholder={language === 'uz' ? 'Masalan: Abdulloh' : 'Например: Абдуллоҳ'}
-                      className="w-full bg-white border border-slate-200 focus:border-itpark/60 focus:ring-1 focus:ring-itpark/30 rounded-xl px-4 py-3.5 text-sm text-slate-800 placeholder-slate-400 outline-none transition-all"
+                      className="w-full bg-white border border-slate-200 focus:border-itpark/60 focus:ring-1 focus:ring-itpark/30 rounded-xl px-4 py-3.5 text-base text-slate-800 placeholder-slate-400 outline-none transition-all"
                     />
                   </div>
 
@@ -183,7 +183,7 @@ export default function ContactForm({ language, selectedCourseId, onCourseChange
                     </label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                        <span className="text-sm text-slate-400 font-bold">+998</span>
+                        <span className="text-base text-slate-400 font-bold">+998</span>
                       </div>
                       <input
                         ref={phoneInputRef}
@@ -199,7 +199,7 @@ export default function ContactForm({ language, selectedCourseId, onCourseChange
                           if (error) setError('');
                         }}
                         placeholder="(99) 053-11-99"
-                        className="w-full bg-white border border-slate-200 focus:border-itpark/60 focus:ring-1 focus:ring-itpark/30 rounded-xl pl-16 pr-4 py-3.5 text-sm text-slate-800 placeholder-slate-400 outline-none transition-all"
+                        className="w-full bg-white border border-slate-200 focus:border-itpark/60 focus:ring-1 focus:ring-itpark/30 rounded-xl pl-[4.5rem] pr-4 py-3.5 text-base text-slate-800 placeholder-slate-400 outline-none transition-all"
                       />
                     </div>
                   </div>
@@ -217,7 +217,7 @@ export default function ContactForm({ language, selectedCourseId, onCourseChange
                     name="course"
                     value={course}
                     onChange={(e) => setCourse(e.target.value)}
-                    className="w-full bg-white border border-slate-200 focus:border-itpark/60 focus:ring-1 focus:ring-itpark/30 rounded-xl px-4 py-3.5 text-sm text-slate-800 outline-none transition-all appearance-none cursor-pointer"
+                    className="w-full bg-white border border-slate-200 focus:border-itpark/60 focus:ring-1 focus:ring-itpark/30 rounded-xl px-4 py-3.5 text-base text-slate-800 outline-none transition-all appearance-none cursor-pointer"
                   >
                     <option value="" className="text-slate-400">
                       {language === 'uz' ? 'Kursni tanlang' : 'Выберите курс'}
@@ -243,7 +243,7 @@ export default function ContactForm({ language, selectedCourseId, onCourseChange
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder={language === 'uz' ? 'Savollaringiz bo\'lsa yozing...' : 'Если есть вопросы, напишите...'}
                     rows={4}
-                    className="w-full bg-white border border-slate-200 focus:border-itpark/60 focus:ring-1 focus:ring-itpark/30 rounded-xl px-4 py-3.5 text-sm text-slate-800 placeholder-slate-400 outline-none transition-all resize-none"
+                    className="w-full bg-white border border-slate-200 focus:border-itpark/60 focus:ring-1 focus:ring-itpark/30 rounded-xl px-4 py-3.5 text-base text-slate-800 placeholder-slate-400 outline-none transition-all resize-none"
                   />
                 </div>
 
